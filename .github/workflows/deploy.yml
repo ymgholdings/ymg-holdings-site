@@ -1,0 +1,30 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # The deploy key may only run scripts/deploy.sh on the server (forced
+      # command in authorized_keys), so the script below is never executed;
+      # all deploy steps live in scripts/deploy.sh.
+      - name: Deploy to server over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: 22
+          # The action's SSH client negotiates the server's ECDSA host key,
+          # so this pins that key (ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub).
+          fingerprint: "SHA256:D1sEsFBG9GRTAZE/O5w4IG5MitfVQze/0KZfihOmg98"
+          command_timeout: 20m
+          script: deploy

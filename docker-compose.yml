@@ -1,0 +1,40 @@
+networks:
+  ymgholdings-internal:
+    name: ymgholdings_internal
+  web:
+    external: true
+
+services:
+  ymgholdings-db:
+    image: mysql:8.4
+    container_name: ymgholdings-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ymgholdings
+      MYSQL_USER: ymgholdings
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - ymgholdings-db-data:/var/lib/mysql
+    networks:
+      - ymgholdings-internal
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ymgholdings-app:
+    build: .
+    container_name: ymgholdings-app
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      ymgholdings-db:
+        condition: service_healthy
+    networks:
+      - ymgholdings-internal
+      - web
+
+volumes:
+  ymgholdings-db-data:

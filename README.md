@@ -58,14 +58,10 @@ The server listens on port 3000 by default and serves both `dist/public` and `/a
 
 Submissions are stored only in `holding_enquiries`; this base site does not send email notifications and includes no public administration interface. Retrieve records through access-controlled database tooling. Each successful submission returns a `YMG-YYYY-XXXXXXXX` reference.
 
-## Deployment handoff for Claude
+## Production
 
-1. Pull the `main` branch of `ymgholdings/ymg-holdings-site` on the deployment host.
-2. Confirm Node.js 20.19+ and provision or select the MySQL database.
-3. Configure the real `DATABASE_URL` outside version control.
-4. Run `npm install`, review and apply `npm run db:push`, then run `npm run check` and `npm run build`.
-5. Start `dist/boot.js` with the production process manager and reverse-proxy the public hostname to its port.
-6. Test Home, Companies, About, Contact, Privacy, direct route loads, and a real enquiry submission before switching or confirming production traffic.
-7. Verify the database record and then remove only that test record.
+The site runs on the Netcup server from `/home/claude-ops/ymg-holdings-site` as two containers, `ymgholdings-app` and `ymgholdings-db` (`docker-compose.yml`). The checkout's `.env` holds `DATABASE_URL`, `PORT` and `MYSQL_PASSWORD`; it stays out of git. Caddy proxies ymgholdings.com to `ymgholdings-app:3000`.
 
-The GitHub update does not deploy the website, change DNS, or modify Cloudflare. Publishing remains with Claude.
+Every push to `main` deploys: the GitHub Actions `Deploy` workflow connects with a deploy key that may only run `scripts/deploy.sh`. The script backs up the database to `/home/claude-ops/backups`, saves any hand edits on the server as a patch there, checks out `main`, rebuilds the containers and waits for the site to answer. To deploy by hand, run `scripts/deploy.sh` on the server (`DEPLOY_REF=<branch>` for another branch).
+
+Schema changes are still applied by hand with `npm run db:push` after review.

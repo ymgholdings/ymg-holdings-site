@@ -12,7 +12,7 @@ type CallToActionProps = {
 };
 
 export default function CallToAction({
-  eyebrow = "Group enquiries",
+  eyebrow = "Group inquiries",
   title = "Bring the right conversation to the table.",
   text = "For SDVOB subcontracting, investment discussions, partnerships, or an introduction to one of our operating companies, begin with YMG.",
   primaryLabel = "Contact YMG",

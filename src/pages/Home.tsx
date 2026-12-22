@@ -47,7 +47,7 @@ export default function Home() {
       <section className="section home-companies">
         <div className="shell section-heading split-heading">
           <div><span className="eyebrow">The operating group</span><h2>Four companies.<br />One point of entry.</h2></div>
-          <p>Explore each company’s role and the right destination for detailed capabilities, services, and enquiries.</p>
+          <p>Explore each company’s role and the right destination for detailed capabilities, services, and inquiries.</p>
         </div>
         <div className="shell company-index">
           {companies.map((company) => (
