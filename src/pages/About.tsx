@@ -17,9 +17,9 @@ export default function About() {
         <div className="shell founder-grid">
           <div className="founder-heading"><span className="eyebrow">The founder</span><h2>A veteran-owned group with a direct line to its leadership.</h2></div>
           <div className="founder-copy">
-            <p className="lead">YMG is led by its founder, a service-disabled veteran, and brings four operating companies into one coherent group.</p>
+            <p className="lead">YMG is led by its founder, Alan K. Yarborough, a service-disabled veteran, and brings four operating companies into one coherent group.</p>
             <p>The leadership approach is straightforward: set a clear direction, take responsibility seriously, build useful enterprises, and keep the door open to relationships grounded in substance. YMG exists to make that structure visible without putting a holding-company layer between people and the operating businesses themselves.</p>
-            <p>Selected subcontracting, investment, and partnership conversations can begin directly with YMG. Detailed service, product, and customer enquiries are routed to the appropriate operating company.</p>
+            <p>Selected subcontracting, investment, and partnership conversations can begin directly with YMG. Detailed service, product, and customer inquiries are routed to the appropriate operating company.</p>
             <Link className="text-link" to="/contact">Contact the holding company <ArrowRight aria-hidden="true" /></Link>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function About() {
         <div className="shell about-model-grid">
           <div className="about-model-sticky"><span className="eyebrow">A deliberately clear structure</span><h2>The parent introduces. The companies operate.</h2><p>YMG’s website is intentionally concise. It explains the group and opens the right conversations; it does not duplicate each operating company’s website.</p></div>
           <div className="about-model-rows">
-            <article><span>Parent company</span><h3>YMG Holdings</h3><p>Presents the founder and operating group, and receives group-level partnership, investment, and subcontracting enquiries.</p><Link to="/companies">Meet the operating companies <ArrowRight aria-hidden="true" /></Link></article>
+            <article><span>Parent company</span><h3>YMG Holdings</h3><p>Presents the founder and operating group, and receives group-level partnership, investment, and subcontracting inquiries.</p><Link to="/companies">Meet the operating companies <ArrowRight aria-hidden="true" /></Link></article>
             <article><span>Operating businesses</span><h3>Four distinct companies</h3><p>Knightsbridge, ExNovo, Allotrope, and Aero retain their own identities, work, and operating focus.</p><Link to="/companies">Explore their roles <ArrowRight aria-hidden="true" /></Link></article>
             <article><span>Products & applications</span><h3>Managed where they belong</h3><p>Brightline Guides, KnowMe.digital, Tap, and future applications sit within Knightsbridge’s operating portfolio.</p><Link to="/companies#products">See the product structure <ArrowRight aria-hidden="true" /></Link></article>
           </div>
@@ -49,7 +49,7 @@ export default function About() {
         <div className="shell ownership-clarification-grid">
           <ShieldCheck aria-hidden="true" />
           <div><span className="eyebrow">Service-Disabled Veteran-Owned</span><h2>An ownership statement, made precisely.</h2></div>
-          <div><p>YMG Holdings and its operating companies identify as Service-Disabled Veteran-Owned Businesses. That statement describes ownership; it is not presented here as a claim of SBA certification or a guarantee of eligibility for any particular procurement.</p><Link className="text-link" to="/contact?topic=SDVOB%20subcontracting">Begin a subcontracting enquiry <ArrowRight aria-hidden="true" /></Link></div>
+          <div><p>YMG Holdings and its operating companies identify as Service-Disabled Veteran-Owned Businesses. That statement describes ownership; it is not presented here as a claim of SBA certification or a guarantee of eligibility for any particular procurement.</p><Link className="text-link" to="/contact?topic=SDVOB%20subcontracting">Begin a subcontracting inquiry <ArrowRight aria-hidden="true" /></Link></div>
         </div>
       </section>
 

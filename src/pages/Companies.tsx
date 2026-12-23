@@ -36,7 +36,7 @@ export default function Companies() {
                   {company.url ? (
                     <a className="text-link" href={company.url} target="_blank" rel="noreferrer">Visit {company.shortName} <ExternalLink aria-hidden="true" /></a>
                   ) : (
-                    <Link className="text-link" to="/contact">Enquire through YMG <ArrowRight aria-hidden="true" /></Link>
+                    <Link className="text-link" to="/contact">Inquire through YMG <ArrowRight aria-hidden="true" /></Link>
                   )}
                   {company.status && <small>{company.status}</small>}
                 </div>
@@ -68,8 +68,8 @@ export default function Companies() {
 
       <section className="section procurement-note">
         <div className="shell split-heading">
-          <div><span className="eyebrow">Working with the group</span><h2>Start with the outcome.<br />We will route the enquiry.</h2></div>
-          <div><p>For SDVOB subcontracting, include the relevant scope, timing, location, and any initial eligibility requirements you are able to share. For investment or partnership discussions, begin with a concise, non-confidential introduction.</p><Link className="text-link" to="/contact">Choose an enquiry route <ArrowRight aria-hidden="true" /></Link></div>
+          <div><span className="eyebrow">Working with the group</span><h2>Start with the outcome.<br />We will route the inquiry.</h2></div>
+          <div><p>For SDVOB subcontracting, include the relevant scope, timing, location, and any initial eligibility requirements you are able to share. For investment or partnership discussions, begin with a concise, non-confidential introduction.</p><Link className="text-link" to="/contact">Choose an inquiry route <ArrowRight aria-hidden="true" /></Link></div>
         </div>
       </section>
 

@@ -35,7 +35,7 @@ const optionalText = (max: number) => z.string().trim().max(max).optional().defa
 export const holdingRouter = createRouter({
   enquiry: publicQuery
     .input(z.object({
-      topic: z.enum(["SDVOB subcontracting", "Investment discussion", "Partnership", "General enquiry"]),
+      topic: z.enum(["SDVOB subcontracting", "Investment discussion", "Partnership", "General inquiry"]),
       name: z.string().trim().min(2).max(160),
       email: z.string().trim().email().max(320),
       organization: optionalText(240),

@@ -47,8 +47,8 @@ export const companies: Company[] = [
     name: "Aero Contractors Limited",
     shortName: "Aero",
     descriptor: "YMG Holdings operating company",
-    description: "Aero Contractors Limited is part of the YMG Holdings group. Group-level enquiries concerning Aero can be directed through YMG while its public company profile is being finalized.",
-    focus: ["Operating company", "Group enquiries via YMG"],
+    description: "Aero Contractors Limited is part of the YMG Holdings group. Group-level inquiries concerning Aero can be directed through YMG while its public company profile is being finalized.",
+    focus: ["Operating company", "Group inquiries via YMG"],
     status: "Company website forthcoming",
   },
 ];
